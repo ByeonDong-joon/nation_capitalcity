@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌏 세계 수도 퀴즈 마스터</title>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2d8a4e;
+            --primary-light: #4ade80;
+            --primary-dark: #166534;
+            --primary-glow: rgba(74, 222, 128, 0.4);
+            --bg-gradient-start: #d1fae5;
+            --bg-gradient-end: #a7f3d0;
+            --surface: rgba(255, 255, 255, 0.92);
+            --surface-hover: rgba(255, 255, 255, 0.98);
+            --text-main: #14532d;
+            --text-sub: #166534;
+            --success: #22c55e;
+            --success-glow: rgba(34, 197, 94, 0.5);
+            --danger: #ef4444;
+            --danger-glow: rgba(239, 68, 68, 0.4);
+            --shadow-soft: 0 8px 32px rgba(34, 197, 94, 0.2);
+            --shadow-strong: 0 12px 40px rgba(20, 83, 45, 0.25);
+            --border-radius: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Jua', 'Noto Sans KR', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            background-image: url('background.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-main);
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(209, 250, 229, 0.85) 0%, rgba(167, 243, 208, 0.85) 100%);
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 85%;
+            max-width: 1600px;
+            min-width: 800px;
+            background: var(--surface);
+            backdrop-filter: blur(20px);
+            padding: 3rem 4rem;
+            border-radius: 32px;
+            box-shadow:
+                var(--shadow-strong),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9),
+                0 0 80px rgba(74, 222, 128, 0.15);
+            display: flex;
+            flex-direction: column;
+            min-height: 65vh;
+            justify-content: center;
+            border: 3px solid rgba(74, 222, 128, 0.3);
+            animation: containerFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes containerFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .screen.active {
+            display: flex;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 2.5rem;
+            text-shadow:
+                0 4px 8px rgba(45, 138, 78, 0.2),
+                0 2px 0 rgba(255, 255, 255, 0.8);
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::before {
+            content: '🌍';
+            position: absolute;
+            left: -60px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2.5rem;
+            animation: earthSpin 10s linear infinite;
+        }
+
+        h1::after {
+            content: '🗺️';
+            position: absolute;
+            right: -60px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2.5rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes earthSpin {
+            from {
+                transform: translateY(-50%) rotate(0deg);
+            }
+
+            to {
+                transform: translateY(-50%) rotate(360deg);
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(-50%) scale(1);
+            }
+
+            50% {
+                transform: translateY(-60%) scale(1.1);
+            }
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 0 2px 4px rgba(45, 138, 78, 0.15);
+        }
+
+        /* 설정 화면 스타일 */
+        .settings-group {
+            margin-bottom: 2rem;
+            width: 100%;
+            text-align: center;
+            transition: all 0.4s ease;
+            padding: 1.5rem;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(74, 222, 128, 0.1) 0%, rgba(34, 197, 94, 0.05) 100%);
+            border: 2px solid rgba(74, 222, 128, 0.2);
+        }
+
+        .settings-label {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 1.2rem;
+            display: block;
+            color: var(--primary-dark);
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        label {
+            cursor: pointer;
+            padding: 0;
+            background: transparent;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+        }
+
+        label span {
+            display: inline-block;
+            padding: 0.9rem 1.6rem;
+            background: linear-gradient(145deg, #ffffff 0%, #f0fdf4 100%);
+            border-radius: 50px;
+            font-weight: bold;
+            color: var(--text-sub);
+            border: 3px solid rgba(74, 222, 128, 0.3);
+            box-shadow:
+                0 4px 12px rgba(34, 197, 94, 0.15),
+                inset 0 -2px 0 rgba(0, 0, 0, 0.05),
+                inset 0 2px 0 rgba(255, 255, 255, 0.9);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        label:hover span {
+            transform: translateY(-3px);
+            box-shadow:
+                0 8px 20px rgba(34, 197, 94, 0.25),
+                inset 0 -2px 0 rgba(0, 0, 0, 0.05),
+                inset 0 2px 0 rgba(255, 255, 255, 0.9);
+            border-color: var(--primary-light);
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            display: none;
+        }
+
+        input:checked+span {
+            background: linear-gradient(145deg, var(--primary-light) 0%, var(--primary) 100%);
+            color: white;
+            border-color: var(--primary);
+            box-shadow:
+                0 6px 20px var(--primary-glow),
+                inset 0 -3px 0 rgba(0, 0, 0, 0.15),
+                inset 0 3px 0 rgba(255, 255, 255, 0.3);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* 비활성화 섹션 스타일 */
+        .disabled-section {
+            opacity: 0.4;
+            pointer-events: none;
+            filter: grayscale(80%);
+            transform: scale(0.98);
+        }
+
+        .start-btn,
+        .restart-btn {
+            background: linear-gradient(145deg, var(--primary-light) 0%, var(--primary) 100%);
+            color: white;
+            font-size: 1.8rem;
+            font-family: 'Jua', sans-serif;
+            padding: 1.2rem 4rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 2rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow:
+                0 8px 30px var(--primary-glow),
+                inset 0 -4px 0 rgba(0, 0, 0, 0.15),
+                inset 0 4px 0 rgba(255, 255, 255, 0.25);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-btn::before,
+        .restart-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .start-btn:hover::before,
+        .restart-btn:hover::before {
+            left: 100%;
+        }
+
+        .start-btn:hover,
+        .restart-btn:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow:
+                0 12px 40px var(--primary-glow),
+                inset 0 -4px 0 rgba(0, 0, 0, 0.15),
+                inset 0 4px 0 rgba(255, 255, 255, 0.25);
+        }
+
+        .start-btn:active,
+        .restart-btn:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        /* 게임 화면 스타일 */
+        .hud {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--primary-dark);
+            margin-bottom: 2.5rem;
+            padding: 1.2rem 2rem;
+            background: linear-gradient(135deg, rgba(74, 222, 128, 0.15) 0%, rgba(34, 197, 94, 0.08) 100%);
+            border-radius: 20px;
+            border: 2px solid rgba(74, 222, 128, 0.25);
+            box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.5);
+        }
+
+        .hud span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        #progressText::before {
+            content: '📝';
+        }
+
+        #scoreText::before {
+            content: '✨';
+        }
+
+        .question-area {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(240, 253, 244, 0.8) 100%);
+            border-radius: 24px;
+            border: 2px solid rgba(74, 222, 128, 0.2);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .question-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: var(--text-sub);
+        }
+
+        .target-word {
+            font-size: 4.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            margin-top: 1rem;
+            text-shadow: none;
+            filter: drop-shadow(0 4px 8px rgba(45, 138, 78, 0.3));
+            animation: wordPop 0.5s ease-out;
+        }
+
+        @keyframes wordPop {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.2rem;
+            width: 100%;
+        }
+
+        .option-btn {
+            padding: 2rem 1rem;
+            font-size: 1.4rem;
+            font-family: 'Jua', sans-serif;
+            font-weight: bold;
+            color: var(--text-main);
+            background: linear-gradient(145deg, #ffffff 0%, #f0fdf4 100%);
+            border: 3px solid rgba(74, 222, 128, 0.35);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            word-break: keep-all;
+            box-shadow:
+                0 6px 20px rgba(34, 197, 94, 0.15),
+                inset 0 -3px 0 rgba(0, 0, 0, 0.05),
+                inset 0 3px 0 rgba(255, 255, 255, 0.9);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(74, 222, 128, 0.3) 0%, transparent 70%);
+            transition: all 0.4s ease;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+        }
+
+        .option-btn:hover:not(:disabled)::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow:
+                0 12px 30px rgba(34, 197, 94, 0.3),
+                inset 0 -3px 0 rgba(0, 0, 0, 0.05),
+                inset 0 3px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .option-btn.correct {
+            background: linear-gradient(145deg, #4ade80 0%, #22c55e 100%);
+            color: white;
+            border-color: var(--success);
+            box-shadow:
+                0 8px 30px var(--success-glow),
+                inset 0 -3px 0 rgba(0, 0, 0, 0.15);
+            transform: scale(1.05);
+            animation: correctPulse 0.5s ease-out;
+        }
+
+        @keyframes correctPulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1.05);
+            }
+        }
+
+        .option-btn.wrong {
+            background: linear-gradient(145deg, #f87171 0%, #ef4444 100%);
+            color: white;
+            border-color: var(--danger);
+            box-shadow: 0 8px 25px var(--danger-glow);
+            animation: wrongShake 0.5s ease-out;
+        }
+
+        @keyframes wrongShake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20% {
+                transform: translateX(-10px);
+            }
+
+            40% {
+                transform: translateX(10px);
+            }
+
+            60% {
+                transform: translateX(-10px);
+            }
+
+            80% {
+                transform: translateX(10px);
+            }
+        }
+
+        /* 결과 화면 스타일 */
+        .score-display {
+            font-size: 6rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 50%, var(--primary) 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 2rem 0;
+            animation: scoreShine 2s linear infinite;
+            filter: drop-shadow(0 6px 12px rgba(45, 138, 78, 0.3));
+        }
+
+        @keyframes scoreShine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .score-detail {
+            font-size: 1.6rem;
+            color: var(--text-sub);
+            background: linear-gradient(135deg, rgba(74, 222, 128, 0.15) 0%, rgba(34, 197, 94, 0.08) 100%);
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            border: 2px solid rgba(74, 222, 128, 0.3);
+        }
+
+        /* 결과 화면 장식 */
+        #endScreen h2::before {
+            content: '🎉 ';
+        }
+
+        #endScreen h2::after {
+            content: ' 🎊';
+        }
+
+        /* 반짝이는 별 효과 */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            animation: sparkleFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes sparkleFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.6;
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+                opacity: 1;
+            }
+        }
+
+        /* 반응형 */
+        @media (max-width: 1200px) {
+            .options-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                width: 95%;
+                min-width: auto;
+                padding: 2rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h1::before,
+            h1::after {
+                display: none;
+            }
+
+            .options-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .target-word {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 장식용 반짝이 -->
+    <div class="sparkle" style="top: 10%; left: 5%; font-size: 2rem;">⭐</div>
+    <div class="sparkle" style="top: 20%; right: 8%; font-size: 1.5rem; animation-delay: -1s;">✨</div>
+    <div class="sparkle" style="top: 70%; left: 10%; font-size: 1.8rem; animation-delay: -2s;">🌟</div>
+    <div class="sparkle" style="top: 80%; right: 5%; font-size: 2rem; animation-delay: -3s;">⭐</div>
+    <div class="sparkle" style="top: 40%; left: 3%; font-size: 1.5rem; animation-delay: -0.5s;">✨</div>
+    <div class="sparkle" style="top: 50%; right: 3%; font-size: 1.8rem; animation-delay: -2.5s;">🌟</div>
+
+    <div class="container">
+
+        <div id="startScreen" class="screen active">
+            <h1>세계 수도 퀴즈 마스터</h1>
+
+            <div class="settings-group">
+                <div class="settings-label">📊 난이도 선택</div>
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="difficulty" value="1" onchange="toggleContinent()" checked>
+                        <span>⭐ 초급 (30개)</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="difficulty" value="2" onchange="toggleContinent()">
+                        <span>⭐⭐ 중급 (60개)</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="difficulty" value="3" onchange="toggleContinent()">
+                        <span>⭐⭐⭐ 고급 (150개)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="settings-group disabled-section" id="continentSection">
+                <div class="settings-label">🗺️ 대륙 선택 (고급 전용)</div>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="continent" value="아시아" checked><span>🌏 아시아</span></label>
+                    <label><input type="checkbox" name="continent" value="유럽" checked><span>🏰 유럽</span></label>
+                    <label><input type="checkbox" name="continent" value="아프리카" checked><span>🦁 아프리카</span></label>
+                    <label><input type="checkbox" name="continent" value="아메리카" checked><span>🗽 아메리카</span></label>
+                    <label><input type="checkbox" name="continent" value="오세아니아" checked><span>🦘 오세아니아</span></label>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <div class="settings-label">📝 문제 수</div>
+                <div class="radio-group">
+                    <label><input type="radio" name="qCount" value="10" checked><span>10문제</span></label>
+                    <label><input type="radio" name="qCount" value="15"><span>15문제</span></label>
+                    <label><input type="radio" name="qCount" value="20"><span>20문제</span></label>
+                    <label><input type="radio" name="qCount" value="25"><span>25문제</span></label>
+                    <label><input type="radio" name="qCount" value="30"><span>30문제</span></label>
+                    <label><input type="radio" name="qCount" value="Infinity"><span>무제한 🔄</span></label>
+                </div>
+            </div>
+
+            <button class="start-btn" onclick="initGame()">🚀 퀴즈 시작하기</button>
+        </div>
+
+        <div id="gameScreen" class="screen">
+            <div class="hud">
+                <span id="progressText">문제 1 / 10</span>
+                <span id="scoreText">정답: 0</span>
+            </div>
+
+            <div class="question-area">
+                <div class="question-text" id="questionTitle">문제 로딩중...</div>
+                <span class="target-word" id="targetWord">...</span>
+            </div>
+
+            <div class="options-container" id="optionsBox">
+            </div>
+        </div>
+
+        <div id="endScreen" class="screen">
+            <h2>게임 종료!</h2>
+            <div class="score-display" id="finalScore">0점</div>
+            <div class="score-detail" id="finalDetail">결과 내용</div>
+            <button class="restart-btn" onclick="showStartScreen()">🏠 처음으로</button>
+        </div>
+
+    </div>
+
+    <script>
+        /* tier 1: 최상위 인지도 (30개)
+           tier 2: 중간 인지도 (추가 30개 -> 누적 60개)
+           tier 3: 나머지 (추가 90개 -> 누적 150개)
+        */
+        const rawData = [
+            // === 아시아 ===
+            { tier: 1, country: "대한민국", capital: "서울", cont: "아시아" },
+            { tier: 1, country: "일본", capital: "도쿄", cont: "아시아" },
+            { tier: 1, country: "중국", capital: "베이징", cont: "아시아" },
+            { tier: 1, country: "대만", capital: "타이베이", cont: "아시아" },
+            { tier: 1, country: "베트남", capital: "하노이", cont: "아시아" },
+            { tier: 1, country: "태국", capital: "방콕", cont: "아시아" },
+            { tier: 1, country: "필리핀", capital: "마닐라", cont: "아시아" },
+            { tier: 1, country: "인도", capital: "뉴델리", cont: "아시아" },
+            { tier: 2, country: "싱가포르", capital: "싱가포르", cont: "아시아" },
+            { tier: 2, country: "인도네시아", capital: "자카르타", cont: "아시아" },
+            { tier: 2, country: "말레이시아", capital: "쿠알라룸푸르", cont: "아시아" },
+            { tier: 2, country: "몽골", capital: "울란바토르", cont: "아시아" },
+            { tier: 2, country: "사우디아라비아", capital: "리야드", cont: "아시아" },
+            { tier: 2, country: "북한", capital: "평양", cont: "아시아" },
+            { tier: 2, country: "아랍에미리트", capital: "아부다비", cont: "아시아" },
+            { tier: 2, country: "이란", capital: "테헤란", cont: "아시아" },
+            { tier: 3, country: "라오스", capital: "비엔티안", cont: "아시아" },
+            { tier: 3, country: "캄보디아", capital: "프놈펜", cont: "아시아" },
+            { tier: 3, country: "미얀마", capital: "네피도", cont: "아시아" },
+            { tier: 3, country: "브루나이", capital: "반다르스리브가완", cont: "아시아" },
+            { tier: 3, country: "동티모르", capital: "딜리", cont: "아시아" },
+            { tier: 3, country: "파키스탄", capital: "이슬라마바드", cont: "아시아" },
+            { tier: 3, country: "방글라데시", capital: "다카", cont: "아시아" },
+            { tier: 3, country: "네팔", capital: "카트만두", cont: "아시아" },
+            { tier: 3, country: "부탄", capital: "팀푸", cont: "아시아" },
+            { tier: 3, country: "스리랑카", capital: "스리자야와르데네푸라코테", cont: "아시아" },
+            { tier: 3, country: "몰디브", capital: "말레", cont: "아시아" },
+            { tier: 3, country: "아프가니스탄", capital: "카불", cont: "아시아" },
+            { tier: 3, country: "카자흐스탄", capital: "아스타나", cont: "아시아" },
+            { tier: 3, country: "우즈베키스탄", capital: "타슈켄트", cont: "아시아" },
+            { tier: 3, country: "키르기스스탄", capital: "비슈케크", cont: "아시아" },
+            { tier: 3, country: "타지키스탄", capital: "두샨베", cont: "아시아" },
+            { tier: 3, country: "투르크메니스탄", capital: "아슈하바트", cont: "아시아" },
+            { tier: 3, country: "이라크", capital: "바그다드", cont: "아시아" },
+            { tier: 3, country: "카타르", capital: "도하", cont: "아시아" },
+            { tier: 3, country: "쿠웨이트", capital: "쿠웨이트시티", cont: "아시아" },
+            { tier: 3, country: "바레인", capital: "마나마", cont: "아시아" },
+            { tier: 3, country: "오만", capital: "무스카트", cont: "아시아" },
+            { tier: 3, country: "예멘", capital: "사나", cont: "아시아" },
+            { tier: 3, country: "요르단", capital: "암만", cont: "아시아" },
+            { tier: 3, country: "레바논", capital: "베이루트", cont: "아시아" },
+            { tier: 3, country: "시리아", capital: "다마스쿠스", cont: "아시아" },
+            { tier: 3, country: "이스라엘", capital: "예루살렘", cont: "아시아" },
+
+            // === 유럽 ===
+            { tier: 1, country: "영국", capital: "런던", cont: "유럽" },
+            { tier: 1, country: "프랑스", capital: "파리", cont: "유럽" },
+            { tier: 1, country: "독일", capital: "베를린", cont: "유럽" },
+            { tier: 1, country: "이탈리아", capital: "로마", cont: "유럽" },
+            { tier: 1, country: "스페인", capital: "마드리드", cont: "유럽" },
+            { tier: 1, country: "스위스", capital: "베른", cont: "유럽" },
+            { tier: 1, country: "러시아", capital: "모스크바", cont: "유럽" },
+            { tier: 1, country: "네덜란드", capital: "암스테르담", cont: "유럽" },
+            { tier: 1, country: "튀르키예", capital: "앙카라", cont: "유럽" },
+            { tier: 2, country: "포르투갈", capital: "리스본", cont: "유럽" },
+            { tier: 2, country: "벨기에", capital: "브뤼셀", cont: "유럽" },
+            { tier: 2, country: "오스트리아", capital: "빈", cont: "유럽" },
+            { tier: 2, country: "스웨덴", capital: "스톡홀름", cont: "유럽" },
+            { tier: 2, country: "노르웨이", capital: "오슬로", cont: "유럽" },
+            { tier: 2, country: "덴마크", capital: "코펜하겐", cont: "유럽" },
+            { tier: 2, country: "핀란드", capital: "헬싱키", cont: "유럽" },
+            { tier: 2, country: "폴란드", capital: "바르샤바", cont: "유럽" },
+            { tier: 2, country: "우크라이나", capital: "키이우", cont: "유럽" },
+            { tier: 2, country: "그리스", capital: "아테네", cont: "유럽" },
+            { tier: 2, country: "헝가리", capital: "부다페스트", cont: "유럽" },
+            { tier: 2, country: "체코", capital: "프라하", cont: "유럽" },
+            { tier: 3, country: "룩셈부르크", capital: "룩셈부르크", cont: "유럽" },
+            { tier: 3, country: "아일랜드", capital: "더블린", cont: "유럽" },
+            { tier: 3, country: "아이슬란드", capital: "레이캬비크", cont: "유럽" },
+            { tier: 3, country: "슬로바키아", capital: "브라티슬라바", cont: "유럽" },
+            { tier: 3, country: "벨라루스", capital: "민스크", cont: "유럽" },
+            { tier: 3, country: "루마니아", capital: "부쿠레슈티", cont: "유럽" },
+            { tier: 3, country: "불가리아", capital: "소피아", cont: "유럽" },
+            { tier: 3, country: "세르비아", capital: "베오그라드", cont: "유럽" },
+            { tier: 3, country: "크로아티아", capital: "자그레브", cont: "유럽" },
+            { tier: 3, country: "슬로베니아", capital: "류블랴나", cont: "유럽" },
+            { tier: 3, country: "보스니아 헤르체고비나", capital: "사라예보", cont: "유럽" },
+            { tier: 3, country: "북마케도니아", capital: "스코페", cont: "유럽" },
+            { tier: 3, country: "알바니아", capital: "티라나", cont: "유럽" },
+            { tier: 3, country: "사이프러스", capital: "니코시아", cont: "유럽" },
+            { tier: 3, country: "에스토니아", capital: "탈린", cont: "유럽" },
+            { tier: 3, country: "라트비아", capital: "Riga", cont: "유럽" },
+            { tier: 3, country: "리투아니아", capital: "빌뉴스", cont: "유럽" },
+            { tier: 3, country: "몰도바", capital: "키시너우", cont: "유럽" },
+            { tier: 3, country: "조지아", capital: "트빌리시", cont: "유럽" },
+            { tier: 3, country: "아제르바이잔", capital: "바쿠", cont: "유럽" },
+            { tier: 3, country: "아르메니아", capital: "예레반", cont: "유럽" },
+
+            // === 아메리카 ===
+            { tier: 1, country: "미국", capital: "워싱턴 D.C.", cont: "아메리카" },
+            { tier: 1, country: "캐나다", capital: "오타와", cont: "아메리카" },
+            { tier: 1, country: "브라질", capital: "브라질리아", cont: "아메리카" },
+            { tier: 1, country: "아르헨티나", capital: "부에노스아이레스", cont: "아메리카" },
+            { tier: 1, country: "멕시코", capital: "멕시코시티", cont: "아메리카" },
+            { tier: 2, country: "칠레", capital: "산티아고", cont: "아메리카" },
+            { tier: 2, country: "콜롬비아", capital: "보고타", cont: "아메리카" },
+            { tier: 2, country: "쿠바", capital: "아바나", cont: "아메리카" },
+            { tier: 3, country: "과테말라", capital: "과테말라시티", cont: "아메리카" },
+            { tier: 3, country: "엘살바도르", capital: "산살바도르", cont: "아메리카" },
+            { tier: 3, country: "온두라스", capital: "테구시갈파", cont: "아메리카" },
+            { tier: 3, country: "니카라과", capital: "마나과", cont: "아메리카" },
+            { tier: 3, country: "코스타리카", capital: "산호세", cont: "아메리카" },
+            { tier: 3, country: "파나마", capital: "파나마시티", cont: "아메리카" },
+            { tier: 3, country: "자메이카", capital: "킹스턴", cont: "아메리카" },
+            { tier: 3, country: "아이티", capital: "포르토프랭스", cont: "아메리카" },
+            { tier: 3, country: "도미니카 공화국", capital: "산토도밍고", cont: "아메리카" },
+            { tier: 3, country: "바하마", capital: "나소", cont: "아메리카" },
+            { tier: 3, country: "베네수엘라", capital: "카라카스", cont: "아메리카" },
+            { tier: 3, country: "에콰도르", capital: "키토", cont: "아메리카" },
+            { tier: 3, country: "볼리비아", capital: "라파스", cont: "아메리카" },
+            { tier: 3, country: "파라과이", capital: "아순시온", cont: "아메리카" },
+            { tier: 3, country: "우루과이", capital: "몬테비데오", cont: "아메리카" },
+            { tier: 3, country: "가이아나", capital: "조지타운", cont: "아메리카" },
+            { tier: 3, country: "수리남", capital: "파라마리보", cont: "아메리카" },
+            { tier: 3, country: "벨리즈", capital: "벨모판", cont: "아메리카" },
+            { tier: 3, country: "바베이도스", capital: "브리지타운", cont: "아메리카" },
+            { tier: 3, country: "트리니다드 토바고", capital: "포트오브스페인", cont: "아메리카" },
+            { tier: 3, country: "세인트루시아", capital: "캐스트리스", cont: "아메리카" },
+
+            // === 아프리카 ===
+            { tier: 1, country: "이집트", capital: "카이로", cont: "아프리카" },
+            { tier: 2, country: "남아프리카 공화국", capital: "프리토리아", cont: "아프리카" },
+            { tier: 2, country: "케냐", capital: "나이로비", cont: "아프리카" },
+            { tier: 2, country: "나이지리아", capital: "아부자", cont: "아프리카" },
+            { tier: 2, country: "모로코", capital: "라바트", cont: "아프리카" },
+            { tier: 3, country: "에티오피아", capital: "아디스아바바", cont: "아프리카" },
+            { tier: 3, country: "가나", capital: "아크라", cont: "아프리카" },
+            { tier: 3, country: "알제리", capital: "알제", cont: "아프리카" },
+            { tier: 3, country: "튀니지", capital: "튀니스", cont: "아프리카" },
+            { tier: 3, country: "리비아", capital: "트리폴리", cont: "아프리카" },
+            { tier: 3, country: "수단", capital: "하르툼", cont: "아프리카" },
+            { tier: 3, country: "탄자니아", capital: "도도마", cont: "아프리카" },
+            { tier: 3, country: "우간다", capital: "캄팔라", cont: "아프리카" },
+            { tier: 3, country: "세네갈", capital: "다카르", cont: "아프리카" },
+            { tier: 3, country: "코트디부아르", capital: "야무수크로", cont: "아프리카" },
+            { tier: 3, country: "카메룬", capital: "야운데", cont: "아프리카" },
+            { tier: 3, country: "콩고 민주 공화국", capital: "킨샤사", cont: "아프리카" },
+            { tier: 3, country: "앙골라", capital: "루안다", cont: "아프리카" },
+            { tier: 3, country: "잠비아", capital: "루사카", cont: "아프리카" },
+            { tier: 3, country: "짐바브웨", capital: "하라레", cont: "아프리카" },
+            { tier: 3, country: "마다가스카르", capital: "안타나나리보", cont: "아프리카" },
+            { tier: 3, country: "소말리아", capital: "모가디슈", cont: "아프리카" },
+            { tier: 3, country: "르완다", capital: "키갈리", cont: "아프리카" },
+            { tier: 3, country: "모잠비크", capital: "마푸투", cont: "아프리카" },
+            { tier: 3, country: "에스와티니", capital: "음바바네", cont: "아프리카" },
+
+            // === 오세아니아 ===
+            { tier: 1, country: "호주", capital: "캔버라", cont: "오세아니아" },
+            { tier: 2, country: "뉴질랜드", capital: "웰링턴", cont: "오세아니아" },
+            { tier: 3, country: "피지", capital: "수바", cont: "오세아니아" },
+            { tier: 3, country: "파푸아뉴기니", capital: "포트모르즈비", cont: "오세아니아" },
+            { tier: 3, country: "솔로몬 제도", capital: "호니아라", cont: "오세아니아" },
+            { tier: 3, country: "바누아투", capital: "포트빌라", cont: "오세아니아" },
+            { tier: 3, country: "사모아", capital: "아피아", cont: "오세아니아" },
+            { tier: 3, country: "통가", capital: "누쿠알로파", cont: "오세아니아" },
+            { tier: 3, country: "키리바시", capital: "타라와", cont: "오세아니아" },
+            { tier: 3, country: "팔라우", capital: "응게룰무드", cont: "오세아니아" }
+        ];
+
+        let gameData = [];
+        let currentQuestionIdx = 0;
+        let correctCount = 0;
+        let targetQuestionCount = 10;
+        let isInfinite = false;
+        let isAnswering = false;
+
+        // UI 관리
+        function showStartScreen() {
+            switchScreen('startScreen');
+            toggleContinent(); // 초기 UI 상태 설정
+        }
+
+        function switchScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        // 난이도 변경 시 대륙 선택창 활성/비활성 처리
+        function toggleContinent() {
+            const difficulty = document.querySelector('input[name="difficulty"]:checked').value;
+            const contSection = document.getElementById('continentSection');
+
+            if (difficulty === '3') {
+                contSection.classList.remove('disabled-section');
+            } else {
+                contSection.classList.add('disabled-section');
+            }
+        }
+
+        function getSelectedContinents() {
+            // 난이도 1,2일 때는 대륙 선택 무시 (전체 반환과 같음)
+            const difficulty = document.querySelector('input[name="difficulty"]:checked').value;
+            if (difficulty !== '3') {
+                return ["아시아", "유럽", "아프리카", "아메리카", "오세아니아"];
+            }
+
+            const checkboxes = document.querySelectorAll('input[name="continent"]:checked');
+            return Array.from(checkboxes).map(cb => cb.value);
+        }
+
+        function initGame() {
+            const difficulty = parseInt(document.querySelector('input[name="difficulty"]:checked').value);
+            const selectedContinents = getSelectedContinents();
+
+            if (selectedContinents.length === 0) {
+                alert("고급 난이도에서는 최소한 하나의 대륙을 선택해야 해요! 🗺️");
+                return;
+            }
+
+            // 1. 난이도 필터링 (선택 난이도 이하의 Tier는 모두 포함)
+            // ex) 난이도 2 선택 시 -> Tier 1, 2 포함
+            let filtered = rawData.filter(item => item.tier <= difficulty);
+
+            // 2. 대륙 필터링 (난이도 3일 때만 의미 있음, 1/2는 이미 위에서 모든 대륙 포함됨)
+            if (difficulty === 3) {
+                filtered = filtered.filter(item => selectedContinents.includes(item.cont));
+            }
+
+            if (filtered.length < 5) {
+                alert("조건에 맞는 나라가 너무 적어요. 대륙을 더 선택해주세요! 🌍");
+                return;
+            }
+
+            // 문제 수 설정
+            const qCountVal = document.querySelector('input[name="qCount"]:checked').value;
+            if (qCountVal === 'Infinity') {
+                isInfinite = true;
+                targetQuestionCount = filtered.length;
+            } else {
+                isInfinite = false;
+                targetQuestionCount = parseInt(qCountVal);
+            }
+
+            // 게임 데이터 셔플
+            gameData = shuffleArray([...filtered]);
+
+            // 상태 초기화
+            currentQuestionIdx = 0;
+            correctCount = 0;
+            switchScreen('gameScreen');
+            nextQuestion();
+        }
+
+        function nextQuestion() {
+            if (!isInfinite && currentQuestionIdx >= targetQuestionCount) {
+                endGame();
+                return;
+            }
+
+            if (currentQuestionIdx >= gameData.length) {
+                if (isInfinite) {
+                    gameData = shuffleArray([...gameData]);
+                    currentQuestionIdx = 0;
+                } else {
+                    endGame();
+                    return;
+                }
+            }
+
+            isAnswering = false;
+            const currentItem = gameData[currentQuestionIdx];
+
+            const displayTotal = isInfinite ? "∞" : targetQuestionCount;
+            document.getElementById('progressText').innerText =
+                `문제 ${isInfinite ? (correctCount + 1 + " (누적)") : (currentQuestionIdx + 1) + " / " + displayTotal}`;
+            document.getElementById('scoreText').innerText = `정답: ${correctCount}`;
+
+            // 문제 유형 랜덤
+            const qType = Math.random() < 0.5 ? 0 : 1;
+            const titleArea = document.getElementById('questionTitle');
+            const wordArea = document.getElementById('targetWord');
+            const optionsBox = document.getElementById('optionsBox');
+
+            let questionText = "";
+            let mainWord = "";
+            let correctAnswer = "";
+            let wrongPool = [];
+
+            if (qType === 0) {
+                // 나라 -> 수도
+                questionText = "이 나라의 수도는 어디일까요? 🏛️";
+                mainWord = currentItem.country;
+                correctAnswer = currentItem.capital;
+                // 오답 풀도 전체 데이터에서 가져오기 (난이도 상관없이 오답은 헷갈리게 전체에서 뽑거나, 현재 필터된 것에서 뽑거나)
+                // 여기서는 헷갈림 방지를 위해 현재 게임 데이터(filtered) 내에서 뽑는게 합리적
+                wrongPool = gameData.filter(x => x.capital !== correctAnswer).map(x => x.capital);
+            } else {
+                // 수도 -> 나라
+                questionText = "이곳을 수도로 하는 나라는? 🌍";
+                mainWord = currentItem.capital;
+                correctAnswer = currentItem.country;
+                wrongPool = gameData.filter(x => x.country !== correctAnswer).map(x => x.country);
+            }
+
+            titleArea.innerText = questionText;
+            wordArea.innerText = mainWord;
+
+            // 보기가 부족할 경우 전체 rawData에서라도 빌려옴
+            if (wrongPool.length < 4) {
+                if (qType === 0) wrongPool = rawData.filter(x => x.capital !== correctAnswer).map(x => x.capital);
+                else wrongPool = rawData.filter(x => x.country !== correctAnswer).map(x => x.country);
+            }
+
+            const wrongOptions = shuffleArray(wrongPool).slice(0, 4);
+            const allOptions = shuffleArray([correctAnswer, ...wrongOptions]);
+
+            optionsBox.innerHTML = '';
+            allOptions.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(btn, opt, correctAnswer);
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(btn, selected, correct) {
+            if (isAnswering) return;
+            isAnswering = true;
+
+            const allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach(b => b.disabled = true);
+
+            if (selected === correct) {
+                btn.classList.add('correct');
+                correctCount++;
+            } else {
+                btn.classList.add('wrong');
+                allBtns.forEach(b => {
+                    if (b.innerText === correct) b.classList.add('correct');
+                });
+            }
+
+            setTimeout(() => {
+                currentQuestionIdx++;
+                nextQuestion();
+            }, 1500);
+        }
+
+        function endGame() {
+            switchScreen('endScreen');
+            document.getElementById('finalScore').innerText = `${correctCount * 10}점`;
+
+            let detailText = "";
+            if (isInfinite) {
+                detailText = `무제한 모드에서 총 ${correctCount}문제를 맞혔어요! 대단해요! 🎉`;
+            } else {
+                detailText = `총 ${targetQuestionCount}문제 중 ${correctCount}문제를 맞혔어요! 👏`;
+            }
+            document.getElementById('finalDetail').innerText = detailText;
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        window.onload = showStartScreen;
+
+    </script>
+
+</body>
+
+</html>
